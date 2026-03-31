@@ -1,0 +1,24 @@
+PROJE ADI: Makine Öğrenmesi ile Öğrenci Akademik Başarı Tahmin Sistemi
+
+UYGULAMA LİNKİ (Hugging Face):https://huggingface.co/spaces/zeynepptkn/Student-Grade-Analysis-System
+
+PROJE ÖZETİ:
+Bu çalışma, öğrencilerin sosyal ve akademik verilerini analiz ederek final notlarını (G3) öngörmek amacıyla geliştirilmiştir. UCI Machine Learning Repository üzerinden alınan "Student Performance" veri seti kullanılarak; ders çalışma süreleri, aile eğitim durumu, devamsızlıklar ve özellikle ara sınav notlarının (G1, G2) final başarısı üzerindeki etkisi incelenmiştir. Proje, başarısızlık riski olan öğrencilerin önceden tespit edilmesine yönelik bir karar destek sistemi sunar.
+
+KULLANILAN MODELLER:
+
+    K-Nearest Neighbors (KNN) Regressor: Model karşılaştırmaları sonucunda 0.825 R2 skoru ile en yüksek doğruluğu bu algoritma vermiştir. Verideki benzer öğrenci profillerini (komşuları) eşleştirerek en tutarlı tahminleri üretmiştir.
+    Veri Ön İşleme (Preprocessing): * G1 ve G2 Analizi: İlk iki dönemin notları modele ayrı değişkenler olarak dahil edilmiştir.
+    Aykırı Değer Temizliği: Sınava girmeyen (0 alan) öğrenciler ve aşırı uç devamsızlıklar (Outliers) temizlenerek modelin genelleme yeteneği artırılmıştır.
+
+ÖNEMLİ SONUÇLAR:
+
+    Model Başarısı: KNN modeli, öğrencilerin final notlarını ortalama 1.2 puanlık (20 üzerinden) bir hata payı (MAE) ile tahmin edebilmektedir.
+    Kritik Bulgular: Analizler sonucunda G2 (2. Dönem Notu) değişkeninin final notuyla en yüksek korelasyona sahip olduğu; üniversite okuma isteğinin (higher_yes) başarıyı pozitif, yüksek devamsızlığın ise negatif yönde etkilediği matematiksel olarak kanıtlanmıştır.
+
+NOTLAR:
+
+    Arayüz: Streamlit kütüphanesi ile hazırlanan arayüz sayesinde, bir eğitimci öğrencinin güncel verilerini girerek dönem sonu alabileceği notu saniyeler içinde görebilmektedir.Model joblib ile paketlenmiş ve Hugging Face Spaces üzerinde canlıya alınmıştır.
+
+Hazırlayan: Zeynep Tekin
+Tarih: 23.03.2026
